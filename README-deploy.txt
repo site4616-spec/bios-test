@@ -1,0 +1,2 @@
+.nojekyll file added to prevent Jekyll from ignoring files that start with underscores.
+If your site is served at https://username.github.io/repo-name, consider adding a <base href="/repo-name/"> into <head> of index.html instead of relative paths.

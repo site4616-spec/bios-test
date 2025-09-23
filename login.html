@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Регистрация</title>
+  <meta charset="utf-8">
+  <link href="./regstyle.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Raleway:wght@400;600;700&display=swap');
+    .regg{
+      color: rgb(68, 0, 255);
+    }
+  </style>
+</head>
+<body>
+  <form id="registrationForm" action="index.html" method="post">
+    <div class="container">
+      <h2 id="greeting">Вхід</h2>
+      <br>
+      <p>
+        <label for="first_name">Ім'я</label>
+        <input type="text" id="first_name"  required>
+      </p>
+      <p>
+        <label for="second_name">Прізвище</label>
+        <input type="text" id="second_name" required>
+      </p>
+      <p>
+        <label for="ph_password">Пароль</label>
+        <input type="password" id="ph_password" placeholder="Введіть пароль" required>
+      </p>
+      <div id="message" class="error">Паролі не збігаються!</div>
+      <button type="submit" id="next">Продовжити</button>
+      <br>
+      <br>
+      <div class="reg"> У вас немає облікового запису? <a class="regg" href="./registraion.html"> Зареєструватися </a></div>
+    </div>
+  </form>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const password = document.getElementById('ph_password');
+    const confirmPassword = document.getElementById('ph_confirm_password');
+    const message = document.getElementById('message');
+    const successMessage = document.getElementById('successMessage');
+
+    // Реальное время проверки совпадения
+    confirmPassword.addEventListener('input', () => {
+      if (password.value === confirmPassword.value) {
+        message.style.display = 'none';
+        successMessage.style.display = 'block';
+      } else {
+        message.style.display = 'block';
+        successMessage.style.display = 'none';
+      }
+    });
+
+    // Проверка при отправке формы
+    form.addEventListener('submit', (event) => {
+      if (password.value !== confirmPassword.value) {
+        event.preventDefault(); // Останавливает отправку формы
+        alert('Паролі не збігаються. Спробуйте знову.');
+      }
+    });
+  </script>
+  <script>
+    const greetingElement = document.getElementById('greeting');
+
+    // Получаем текущее время
+    const now = new Date();
+    const hours = now.getHours();
+
+    // Логика смены текста
+    if (hours >= 7 && hours < 12) {
+      greetingElement.textContent = 'Добрий ранок';
+    } else if (hours >= 12 && hours < 17) {
+      greetingElement.textContent = 'Доброго дня';
+    } else if (hours >= 17 && hours < 24) {
+      greetingElement.textContent = 'Доброго вечора';
+    } else {
+      greetingElement.textContent = 'Доброї ночі'; // Ночью по умолчанию
+    }
+  </script>
+</body>
+</html>

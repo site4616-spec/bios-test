@@ -1,0 +1,137 @@
+body {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #6d8ce2;
+  justify-content: center;
+  align-items: center;
+}
+form {
+	position: absolute;
+	background: cornflowerblue;
+	box-sizing: border-box;
+  
+	width: 240px;
+	padding: 145px;
+	border-radius: 30px;
+	box-shadow: 0px 2px 10px rgb(24, 118, 196);
+	transition: 0.2s;
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+	font-family: 'Montserrat', sans-serif;
+	
+}
+.container {
+  position: relative;
+	width: 170px;
+  right: 83px;
+  top: 0px;
+	margin: 0 auto;
+  scale: 1.4;
+}
+.submit {
+	text-align: center;
+}
+input{
+	border-radius: 6px;
+	border: none;
+	transition: 0.2s;
+}
+input[type="submit"]{
+	font-family: 'Montserrat', sans-serif;
+	background: blue;
+	color: white;
+	border-radius: 10px;
+	border:none;
+	padding: 5px 10px;
+}
+input[type="submit"]:hover{
+	scale: 1.1;
+	background: white;
+	color: green;
+}
+input[type="submit"]:active{
+	box-shadow: 0px 2px 10px grey;
+	outline: none;
+}
+form label {
+	display: block;
+}
+
+.s label {
+	display: inline;
+	margin-right: 10px;
+}
+h2 {
+	position: relative;
+	color: #D1F618;
+	text-align: center;
+}
+h2::after{
+	content: "";
+	display: block;
+	height: 10px;
+	width: 100%;
+	background: linear-gradient(45deg, #d4f516, #3bcf67, #1d6cd4, #2b0fcc);
+background-size: 400% 400%;
+animation: gradientAnimation 10s linear infinite;
+	position: absolute;
+	left: 0;
+	top: 100%;
+}
+@keyframes gradientAnimation {
+	0% {
+	  background-position: 0% 50%;
+	}
+	50% {
+	  background-position: 100% 50%;
+	}
+  }
+  
+input:hover{
+	transition: 0.2s;
+	scale: 1.02;
+}
+#next{
+  color: white;
+  transition: 500ms; 
+  background: #2b0fcc;  
+  }
+#next:hover{
+  transition: 250ms;  
+  background: linear-gradient(45deg, #d4f516, #3bcf67, #11ddbb, #0fccb3);
+  animation: gradientAnimation 10s linear infinite;
+  background-size: 400% 400%;
+  scale: 1.02;  
+  }
+  .error {
+    color: rgb(163, 20, 20);
+    font-size: 0.9rem;
+    margin: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    display: none;
+  }
+
+  .success {
+    color: rgb(105, 247, 105);
+    font-size: 0.9rem;
+    margin: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    display: none;
+  }
+  .container button {
+    width: 100%;
+    padding: 10px;
+    background: rgb(194, 100, 237);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+  }
